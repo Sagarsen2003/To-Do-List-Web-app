@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Main iridescent liquid bubble fill -->
+    <radialGradient id="bubbleBody" cx="28%" cy="22%" r="80%" fx="24%" fy="20%">
+      <stop offset="0%" stop-color="#8cf4ff" stop-opacity="0.98" />
+      <stop offset="28%" stop-color="#87d8ff" stop-opacity="0.94" />
+      <stop offset="58%" stop-color="#db8aff" stop-opacity="0.94" />
+      <stop offset="84%" stop-color="#f29ae6" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#ffd2b8" stop-opacity="0.98" />
+    </radialGradient>
+
+    <!-- Iridescent glass rim stroke -->
+    <linearGradient id="bubbleRim" x1="12%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#6ceeff" />
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#ffc3a0" />
+    </linearGradient>
+
+    <!-- Soft inner pearlescent sheen -->
+    <radialGradient id="bubbleSheen" cx="72%" cy="74%" r="55%">
+      <stop offset="0%" stop-color="#fff0dc" stop-opacity="0.68" />
+      <stop offset="60%" stop-color="#edabff" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Large top-right bubble -->
+  <g>
+    <circle cx="83" cy="44" r="34" fill="url(#bubbleBody)" stroke="url(#bubbleRim)" stroke-width="2.6" />
+    <circle cx="83" cy="44" r="32.2" fill="url(#bubbleSheen)" />
+    <ellipse cx="95" cy="27" rx="11" ry="5.8" transform="rotate(34 95 27)" fill="#ffffff" opacity="0.94" />
+    <circle cx="66" cy="24" r="3.6" fill="#ffffff" opacity="0.78" />
+  </g>
+
+  <!-- Small middle-left bubble -->
+  <g>
+    <circle cx="27" cy="59" r="17.5" fill="url(#bubbleBody)" stroke="url(#bubbleRim)" stroke-width="2" />
+    <circle cx="27" cy="59" r="16.4" fill="url(#bubbleSheen)" />
+    <ellipse cx="32.5" cy="49.5" rx="5.8" ry="3.1" transform="rotate(34 32.5 49.5)" fill="#ffffff" opacity="0.92" />
+  </g>
+
+  <!-- Medium bottom-left bubble -->
+  <g>
+    <circle cx="52" cy="94" r="24" fill="url(#bubbleBody)" stroke="url(#bubbleRim)" stroke-width="2.2" />
+    <circle cx="52" cy="94" r="22.6" fill="url(#bubbleSheen)" />
+    <ellipse cx="59.5" cy="81" rx="8" ry="4.1" transform="rotate(34 59.5 81)" fill="#ffffff" opacity="0.92" />
+    <circle cx="40.5" cy="80" r="2.4" fill="#ffffff" opacity="0.72" />
+  </g>
+</svg>

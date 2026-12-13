@@ -136,6 +136,8 @@ To-Do-List-Web-app/
 │       ├── 03-glass-hover-glow.png     # Task spotlight & coral Remove button hover glow
 │       ├── 04-glass-task-removed.png   # Workspace updated after removing a task
 │       └── 05-glass-mobile.png         # Mobile viewport capture (390×844)
+├── favicon.svg                         # Iridescent liquid-bubble vector favicon
+├── favicon.png                         # High-res transparent PNG browser & touch icon
 ├── index.html                          # Fluid orb backdrop, 3D stage, glass card & controls
 ├── style.css                           # Liquid glassmorphism, specular rims, animations & responsive rules
 ├── script.js                           # 3D tilt rAF loop, safe DOM rendering, filters & localStorage
