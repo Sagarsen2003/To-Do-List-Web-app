@@ -23,7 +23,7 @@ Developed by **[Sagar Sengupta](https://github.com/Sagarsen2003)**
 > Live capture showing cursor-driven 3D perspective tilt and specular glass sheen, adding tasks via `#taskInput` / **Add Task**, toggling completion progress, hovering interactive glass pills, and smoothly removing items.
 
 <div align="center">
-  <img src="./docs/demo/todo-demo.gif" alt="To-Do List Liquid Glass 3D Walkthrough Demo" width="100%" />
+  <img src="./docs/demo/todo-liquid-glass-demo.gif" alt="To-Do List Liquid Glass 3D Walkthrough Demo" width="100%" />
 </div>
 
 ### Visual Showcase
@@ -32,21 +32,21 @@ Developed by **[Sagar Sengupta](https://github.com/Sagarsen2003)**
   <tr>
     <td width="50%" align="center">
       <strong>Initial Glass Workspace</strong><br />
-      <img src="./docs/screenshots/01-initial-state.png" alt="Initial empty To-Do List liquid glass workspace" />
+      <img src="./docs/screenshots/01-glass-initial.png" alt="Initial empty To-Do List liquid glass workspace" />
     </td>
     <td width="50%" align="center">
       <strong>3D Tilt &amp; Progress Telemetry</strong><br />
-      <img src="./docs/screenshots/02-tasks-added.png" alt="3D tilted glass card with active and completed tasks" />
+      <img src="./docs/screenshots/02-glass-3d-tilt.png" alt="3D tilted glass card with active and completed tasks" />
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <strong>Interactive Hover Glow</strong><br />
-      <img src="./docs/screenshots/03-hover-transition.png" alt="Remove button coral hover glow and item spotlight" />
+      <img src="./docs/screenshots/03-glass-hover-glow.png" alt="Remove button coral hover glow and item spotlight" />
     </td>
     <td width="50%" align="center">
       <strong>Task Removed State</strong><br />
-      <img src="./docs/screenshots/04-task-removed.png" alt="To-Do List after removing a task" />
+      <img src="./docs/screenshots/04-glass-task-removed.png" alt="To-Do List after removing a task" />
     </td>
   </tr>
 </table>
@@ -55,7 +55,7 @@ Developed by **[Sagar Sengupta](https://github.com/Sagarsen2003)**
 <summary><strong>View Mobile Responsive Layout (390×844)</strong></summary>
 <br />
 <div align="center">
-  <img src="./docs/screenshots/05-mobile-responsive.png" alt="Mobile responsive Liquid Glass To-Do List layout" width="340" />
+  <img src="./docs/screenshots/05-glass-mobile.png" alt="Mobile responsive Liquid Glass To-Do List layout" width="340" />
 </div>
 </details>
 
@@ -124,13 +124,13 @@ flowchart TD
 To-Do-List-Web-app/
 ├── docs/
 │   ├── demo/
-│   │   └── todo-demo.gif               # Animated walkthrough of 3D tilt, adding, checking & removing tasks
+│   │   └── todo-liquid-glass-demo.gif  # Animated walkthrough of 3D tilt, adding, checking & removing tasks
 │   └── screenshots/
-│       ├── 01-initial-state.png        # Initial empty liquid glass workspace
-│       ├── 02-tasks-added.png          # 3D tilted workspace with active & completed tasks
-│       ├── 03-hover-transition.png     # Task spotlight & coral Remove button hover glow
-│       ├── 04-task-removed.png         # Workspace updated after removing a task
-│       └── 05-mobile-responsive.png    # Mobile viewport capture (390×844)
+│       ├── 01-glass-initial.png        # Initial empty liquid glass workspace
+│       ├── 02-glass-3d-tilt.png        # 3D tilted workspace with active & completed tasks
+│       ├── 03-glass-hover-glow.png     # Task spotlight & coral Remove button hover glow
+│       ├── 04-glass-task-removed.png   # Workspace updated after removing a task
+│       └── 05-glass-mobile.png         # Mobile viewport capture (390×844)
 ├── index.html                          # Fluid orb backdrop, 3D stage, glass card & controls
 ├── style.css                           # Liquid glassmorphism, specular rims, animations & responsive rules
 ├── script.js                           # 3D tilt rAF loop, safe DOM rendering, filters & localStorage
