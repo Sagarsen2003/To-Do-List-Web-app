@@ -1,10 +1,10 @@
 <div align="center">
 
-# 📝 To-Do List Web App
+# 🫧 To-Do List — Liquid Glass 3D
 
-**Lightweight Client-Side Task Manager with Instant DOM Updates, Blank-Input Guard, and Styled Interactive Controls**
+**Interactive 3D Spatial Task Manager Featuring Fluid Transparent Liquid Glassmorphism, Cursor-Reactive Specular Reflections, and Persistent State**
 
-Built with vanilla **HTML5**, **CSS3**, and **JavaScript** — allowing users to add tasks, ignore empty/whitespace submissions, hover-preview controls with smooth color transitions, and remove completed items in one click without page reloads.
+Built with vanilla **HTML5**, **CSS3**, and **JavaScript** — combining real-time `backdrop-filter` liquid refraction, smooth `requestAnimationFrame` 3D perspective tilt, live completion telemetry, task filtering, and `localStorage` persistence with zero dependencies.
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
@@ -18,12 +18,12 @@ Developed by **[Sagar Sengupta](https://github.com/Sagarsen2003)**
 
 ## Demo
 
-### Interactive Task Management Walkthrough
+### Interactive 3D Liquid Glass Walkthrough
 
-> Live browser capture showing typing new tasks, clicking **ADD TASK** to append items dynamically to `#taskList`, previewing the delayed **aquamarine** hover transition, and deleting a specific entry via **REMOVE TASK**.
+> Live capture showing cursor-driven 3D perspective tilt and specular glass sheen, adding tasks via `#taskInput` / **Add Task**, toggling completion progress, hovering interactive glass pills, and smoothly removing items.
 
 <div align="center">
-  <img src="./docs/demo/todo-demo.gif" alt="To-Do List Web App Walkthrough Demo" width="100%" />
+  <img src="./docs/demo/todo-demo.gif" alt="To-Do List Liquid Glass 3D Walkthrough Demo" width="100%" />
 </div>
 
 ### Visual Showcase
@@ -31,22 +31,22 @@ Developed by **[Sagar Sengupta](https://github.com/Sagarsen2003)**
 <table>
   <tr>
     <td width="50%" align="center">
-      <strong>Initial Empty State</strong><br />
-      <img src="./docs/screenshots/01-initial-state.png" alt="Initial empty To-Do List screen" />
+      <strong>Initial Glass Workspace</strong><br />
+      <img src="./docs/screenshots/01-initial-state.png" alt="Initial empty To-Do List liquid glass workspace" />
     </td>
     <td width="50%" align="center">
-      <strong>Tasks Added</strong><br />
-      <img src="./docs/screenshots/02-tasks-added.png" alt="To-Do List populated with three tasks" />
+      <strong>3D Tilt &amp; Progress Telemetry</strong><br />
+      <img src="./docs/screenshots/02-tasks-added.png" alt="3D tilted glass card with active and completed tasks" />
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <strong>Button Hover Transition</strong><br />
-      <img src="./docs/screenshots/03-hover-transition.png" alt="Remove Task button hover state in aquamarine" />
+      <strong>Interactive Hover Glow</strong><br />
+      <img src="./docs/screenshots/03-hover-transition.png" alt="Remove button coral hover glow and item spotlight" />
     </td>
     <td width="50%" align="center">
-      <strong>Task Removed</strong><br />
-      <img src="./docs/screenshots/04-task-removed.png" alt="To-Do List after removing the middle task" />
+      <strong>Task Removed State</strong><br />
+      <img src="./docs/screenshots/04-task-removed.png" alt="To-Do List after removing a task" />
     </td>
   </tr>
 </table>
@@ -55,7 +55,7 @@ Developed by **[Sagar Sengupta](https://github.com/Sagarsen2003)**
 <summary><strong>View Mobile Responsive Layout (390×844)</strong></summary>
 <br />
 <div align="center">
-  <img src="./docs/screenshots/05-mobile-responsive.png" alt="Mobile responsive layout of To-Do List Web App" width="340" />
+  <img src="./docs/screenshots/05-mobile-responsive.png" alt="Mobile responsive Liquid Glass To-Do List layout" width="340" />
 </div>
 </details>
 
@@ -63,56 +63,58 @@ Developed by **[Sagar Sengupta](https://github.com/Sagarsen2003)**
 
 ## How It Works
 
-The application runs completely client-side in the browser with no external libraries or backend server. Task creation and deletion manipulate the DOM directly inside [`script.js`](./script.js), targeting `#taskInput` and `#taskList` defined in [`index.html`](./index.html).
+The app runs entirely client-side with zero external frameworks. A layered atmospheric backdrop renders organic animated liquid orbs behind a 3D perspective glass container (`#glassCard`), while [`script.js`](./script.js) handles smooth pointer-tracked tilt, safe DOM creation, filtering, progress calculation, and `localStorage` persistence.
 
 ### Step-by-Step Working
 
-1. **Task Input & Blank Validation (`addTask()`)**
-   - Clicking **ADD TASK** invokes `addTask()` via its inline `onclick="addTask()"` handler.
-   - Reads the text value of `#taskInput` and checks `taskInput.value.trim() !== ""` so empty strings or whitespace-only entries are ignored without creating blank list items.
-2. **Dynamic DOM Node Creation**
-   - When valid text is present, `document.createElement("li")` constructs a new list item.
-   - Sets `newTask.innerHTML` to the entered task text alongside an inline `<button onclick="removeTask(this)">remove task</button>` control.
-   - Appends the new `<li>` element to `<ul id="taskList">` and clears `#taskInput` (`taskInput.value = ""`) ready for the next task.
-3. **Single-Click Task Removal (`removeTask(button)`)**
-   - Clicking **REMOVE TASK** passes the clicked `<button>` element reference (`this`) into `removeTask(button)`.
-   - Calls `button.parentNode.remove()` to remove that exact parent `<li>` node from `#taskList` without affecting any other tasks.
-4. **Styling, Transitions & Responsive Layout (`style.css`)**
-   - Renders a centered `antiquewhite` card (`max-width: 800px`) bordered in `brown` over a slate-gray (`rgb(163, 180, 194)`) backdrop.
-   - Separates task rows with `2px solid brown` bottom borders (`li:last-child { border-bottom: none; }`).
-   - Animates buttons over `0.5s` (`transition-delay: 0.3s`) from `brown` to `aquamarine` on `:hover`, and applies `@media only screen and (max-width:600px)` (`button { margin-left: 100px; }`) on narrow viewports.
+1. **Fluid Transparent Liquid Glass Surface ([`style.css`](./style.css))**
+   - Four morphing `.liquid-orb` layers and a cursor-tracking `#cursorCaustic` glow float inside `.liquid-backdrop`.
+   - `#glassCard` composites a translucent gradient over `backdrop-filter: blur(28px) saturate(185%) brightness(1.06)` with an edge-masked prismatic `.glass-rim` and dynamic `.glass-specular` highlight (`--mx`, `--my`).
+2. **3D Perspective & Smooth Spring Tilt ([`script.js`](./script.js))**
+   - Pointer coordinates update target tilt angles (`--rx`, `--ry`) up to `±7.5°` (`MAX_TILT_DEG = 7.5`) inside `.scene` (`perspective: 1400px`) via an interpolated `requestAnimationFrame` loop.
+   - Moving off the viewport returns the card smoothly to flat rest (`.is-resting`), and the **3D Tilt** button (`#tiltToggle`) toggles tilt on or off (also honoring `prefers-reduced-motion`).
+3. **Task Input, Validation & Safe DOM Rendering (`addTask()`)**
+   - Submitting `#taskForm` (`Enter` or clicking **Add Task**) trims `#taskInput`. Empty/whitespace submissions trigger `.is-invalid` shake feedback on `#inputShell` without adding blank items.
+   - Valid tasks prepend to `tasks`, persist to `localStorage` (`liquid_glass_todo_tasks_v1`), and render via `createTaskElement(task)` using `textContent` and SVG `createElementNS` (avoiding `innerHTML` injection).
+4. **Completion, Filtering & Removal (`toggleTask()`, `setFilter()`, `removeTask()`)**
+   - Clicking a task's check circle or label toggles `completed`, updating `#remainingCount`, `#completedCount`, `#progressFill` width, and `#clearCompletedBtn` visibility.
+   - Segmented tabs switch between `all`, `active`, and `completed` views, while **Remove** applies a brief `.is-removing` transition before pruning the item from state and storage.
 
-### Behavior Summary
+### Interaction Summary
 
-| User Action | Condition / Function | DOM Result |
+| User Action | Handler / Mechanism | Visual & State Outcome |
 | :--- | :--- | :--- |
-| Click **ADD TASK** with text | `taskInput.value.trim() !== ""` in `addTask()` | Appends `<li>` with text + **REMOVE TASK** button; clears `#taskInput` |
-| Click **ADD TASK** empty/spaces | `taskInput.value.trim() === ""` | Ignored; `#taskList` stays unchanged |
-| Click **REMOVE TASK** on a row | `removeTask(this)` | `button.parentNode.remove()` deletes only that `<li>` |
-| Hover over any button | CSS `:hover` (`0.5s`, `0.3s` delay) | Background shifts `brown` → `aquamarine`, text `white` → `brown` |
+| Move pointer across workspace | `pointermove` + `animateTilt()` (`rAF`) | Tilts `#glassCard` in 3D (`±7.5°`), shifts specular sheen & caustic |
+| Submit non-empty text | `addTask()` via `Enter` or **Add Task** | Prepends task card, clears `#taskInput`, saves to `localStorage` |
+| Submit blank / spaces only | `!text` check in `addTask()` | Replays `.is-invalid` shake on `#inputShell`; list unchanged |
+| Click check circle or task text | `toggleTask(id)` | Marks task done, updates progress bar & left/done counters |
+| Select **All / Active / Done** | `setFilter(filter)` | Filters `#taskList` and updates contextual empty state |
+| Click **Remove** or **Clear Done** | `removeTask(target)` / filter reset | Animates item exit (`.is-removing`) and syncs `localStorage` |
+| Click **3D Tilt** toggle | `tiltEnabled` state (`#tiltToggle`) | Toggles interactive 3D tilt smoothly on or off |
 
 ### Logic Flow
 
 ```mermaid
 flowchart TD
-    A["User types into #taskInput & clicks 'ADD TASK'"] --> B["addTask() checks taskInput.value.trim() !== ''"]
-    B -- "Empty / whitespace only" --> C["No DOM change (blank item ignored)"]
-    B -- "Non-empty text" --> D["Create <li> with task text + 'REMOVE TASK' button"]
-    D --> E["Append <li> to #taskList & clear #taskInput"]
-    F["User clicks 'REMOVE TASK' on a row"] --> G["removeTask(this) runs button.parentNode.remove()"]
-    G --> H["Target <li> is immediately removed from #taskList"]
+    A["Page loads -> loadTasks() reads localStorage"] --> B["renderTasks() updates #taskList & telemetry"]
+    C["Pointer moves over window"] --> D{"tiltEnabled?"}
+    D -- "Yes" --> E["rAF lerp updates --rx, --ry, --mx, --my & caustic"]
+    D -- "No" --> F["Card stays flat (.is-resting)"]
+    G["Submit #taskForm (Enter / Add Task)"] --> H{"taskInput.value.trim()?"}
+    H -- "Empty" --> I["Trigger .is-invalid shake on #inputShell"]
+    H -- "Valid text" --> J["Prepend task, saveTasks(), renderTasks()"]
+    K["Click task check / Remove / Filter / Clear Done"] --> L["Update tasks state, saveTasks(), re-render"]
 ```
 
 ---
 
 ## Key Features
 
-- **Zero-Reload Task Management**: Add and delete tasks instantly in the browser via pure DOM manipulation.
-- **Whitespace Guard**: Prevents empty or space-only entries from cluttering `#taskList`.
-- **Per-Item Delete Controls**: Every dynamically added `<li>` attaches its own scoped `remove task` button.
-- **Smooth Hover Feedback**: Delayed CSS transition shifts buttons from `brown` to `aquamarine` on hover.
-- **Clean Divider & Mobile Media Query**: Bottom borders cleanly separate rows while removing the trailing border on `:last-child`, paired with mobile button alignment under `600px`.
-- **Zero Dependencies**: Plain HTML, CSS, and JavaScript — opens directly in any modern browser.
+- **Fluid Liquid Glass Aesthetic**: Translucent frosted panels refracting animated multi-hue orbs with prismatic border rims and cursor-tracked specular glints.
+- **Interactive 3D Perspective Tilt**: Smooth `requestAnimationFrame`-interpolated 3D rotation (`±7.5°`) with an instant **3D Tilt** toggle and `prefers-reduced-motion` support.
+- **Progress Telemetry & Filtering**: Live remaining/done counters, animated gradient progress bar, segmented **All / Active / Done** tabs, and **Clear Done** action.
+- **Persistent Client-Side Storage**: Automatically saves and restores tasks across reloads via `localStorage` without any backend.
+- **Responsive Design**: Adapts seamlessly between desktop and mobile viewports (`<= 640px`), stacking the input dock and keeping full-width touch targets.
 
 ---
 
@@ -122,20 +124,18 @@ flowchart TD
 To-Do-List-Web-app/
 ├── docs/
 │   ├── demo/
-│   │   └── todo-demo.gif               # Animated walkthrough of adding, hovering & removing tasks
+│   │   └── todo-demo.gif               # Animated walkthrough of 3D tilt, adding, checking & removing tasks
 │   └── screenshots/
-│       ├── 01-initial-state.png        # Initial empty To-Do List interface
-│       ├── 02-tasks-added.png          # Populated list with multiple tasks
-│       ├── 03-hover-transition.png     # Aquamarine button hover transition state
-│       ├── 04-task-removed.png         # List updated after removing a task
+│       ├── 01-initial-state.png        # Initial empty liquid glass workspace
+│       ├── 02-tasks-added.png          # 3D tilted workspace with active & completed tasks
+│       ├── 03-hover-transition.png     # Task spotlight & coral Remove button hover glow
+│       ├── 04-task-removed.png         # Workspace updated after removing a task
 │       └── 05-mobile-responsive.png    # Mobile viewport capture (390×844)
-├── index.html                          # Page structure, input field, Add Task button & #taskList
-├── style.css                           # Card theme, typography, hover transitions & media query
-├── script.js                           # addTask() and removeTask() DOM handlers
+├── index.html                          # Fluid orb backdrop, 3D stage, glass card & controls
+├── style.css                           # Liquid glassmorphism, specular rims, animations & responsive rules
+├── script.js                           # 3D tilt rAF loop, safe DOM rendering, filters & localStorage
 └── README.md                           # Project documentation, live demo & working guide
 ```
-
-> **Note:** Tasks are stored in-memory in the current browser DOM session (`#taskList`); refreshing or closing the tab resets the list.
 
 ---
 
@@ -143,7 +143,7 @@ To-Do-List-Web-app/
 
 ### Prerequisites
 
-- Any modern web browser (Chrome, Edge, Firefox, or Safari)
+- Any modern web browser supporting CSS `backdrop-filter` (Chrome, Edge, Safari, or Firefox)
 
 ### Run Locally
 

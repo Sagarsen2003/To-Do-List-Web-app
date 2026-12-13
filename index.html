@@ -1,20 +1,143 @@
-<!-- @format -->
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>To Do List</title>
+    <title>To-Do List — Liquid Glass 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="container">
-      <h1 class="title">To-Do List</h1>
-      <input type="text" id="taskInput" placeholder="Create Your  New Tasks" />
-      <button onclick="addTask()">add task</button>
-      <ul id="taskList"></ul>
+    <!-- Ambient Fluid Liquid Backdrop -->
+    <div class="liquid-backdrop" aria-hidden="true">
+      <div class="liquid-orb orb-1"></div>
+      <div class="liquid-orb orb-2"></div>
+      <div class="liquid-orb orb-3"></div>
+      <div class="liquid-orb orb-4"></div>
+      <div class="cursor-caustic" id="cursorCaustic"></div>
+      <div class="backdrop-grain"></div>
     </div>
+
+    <!-- 3D Perspective Stage -->
+    <main class="scene" id="scene">
+      <section class="container glass-card" id="glassCard" aria-label="To-Do List Workspace">
+        <div class="glass-specular" aria-hidden="true"></div>
+        <div class="glass-rim" aria-hidden="true"></div>
+
+        <header class="card-header">
+          <div class="brand-row">
+            <div class="brand-badge">
+              <span class="liquid-dot" aria-hidden="true"></span>
+              <span>SPATIAL TASKS</span>
+            </div>
+            <button
+              type="button"
+              class="glass-pill-toggle"
+              id="tiltToggle"
+              aria-pressed="true"
+              title="Toggle 3D interactive tilt"
+            >
+              <span class="toggle-indicator" aria-hidden="true"></span>
+              3D Tilt
+            </button>
+          </div>
+
+          <div class="title-row">
+            <div>
+              <h1 class="title">To-Do List</h1>
+              <p class="subtitle">Fluid focus workspace for your daily flow</p>
+            </div>
+            <div class="progress-capsule" aria-live="polite">
+              <div class="progress-meta">
+                <span id="remainingCount">0 left</span>
+                <span class="dot-sep" aria-hidden="true">•</span>
+                <span id="completedCount">0 done</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Glass Input Dock -->
+        <form class="input-dock" id="taskForm" autocomplete="off">
+          <div class="input-shell" id="inputShell">
+            <svg
+              class="input-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <input
+              type="text"
+              id="taskInput"
+              placeholder="Create your new task..."
+              aria-label="New task description"
+              maxlength="140"
+            />
+          </div>
+          <button type="submit" class="btn-glass-primary" id="addTaskBtn">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <span>Add Task</span>
+          </button>
+        </form>
+
+        <!-- Filter & Action Toolbar -->
+        <div class="toolbar">
+          <div class="filter-pills" role="tablist" aria-label="Filter tasks">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+              All
+            </button>
+            <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">
+              Active
+            </button>
+            <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">
+              Done
+            </button>
+          </div>
+
+          <button type="button" class="btn-clear" id="clearCompletedBtn" hidden>
+            Clear Done
+          </button>
+        </div>
+
+        <!-- Task List -->
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-orb" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </div>
+          <p class="empty-title" id="emptyTitle">Your glass workspace is clear</p>
+          <p class="empty-copy" id="emptyCopy">
+            Type a task above and press Enter or click Add Task.
+          </p>
+        </div>
+      </section>
+    </main>
 
     <script src="script.js"></script>
   </body>
