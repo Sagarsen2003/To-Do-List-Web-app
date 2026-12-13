@@ -10,6 +10,8 @@ Built with vanilla **HTML5**, **CSS3**, and **JavaScript** — combining real-ti
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-00c2ff?style=for-the-badge&logo=githubpages&logoColor=white)](https://sagarsen2003.github.io/To-Do-List-Web-app/)
+
 Developed by **[Sagar Sengupta](https://github.com/Sagarsen2003)**
 
 </div>
@@ -122,6 +124,9 @@ flowchart TD
 
 ```text
 To-Do-List-Web-app/
+├── .github/
+│   └── workflows/
+│       └── static.yml                  # GitHub Actions workflow deploying site to GitHub Pages
 ├── docs/
 │   ├── demo/
 │   │   └── todo-liquid-glass-demo.gif  # Animated walkthrough of 3D tilt, adding, checking & removing tasks
@@ -140,6 +145,10 @@ To-Do-List-Web-app/
 ---
 
 ## Getting Started
+
+### Live Deployment
+
+- **Live URL**: [https://sagarsen2003.github.io/To-Do-List-Web-app/](https://sagarsen2003.github.io/To-Do-List-Web-app/) (deployed automatically on push to `main` via [static.yml](./.github/workflows/static.yml))
 
 ### Prerequisites
 
